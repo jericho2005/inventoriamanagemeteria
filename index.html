@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280">
+<title>Inventoria Managementera</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+<section id="login">
+  <div class="loginbrand"><div class="logo">📋</div><div><strong>Inventoria<br>Managementera</strong><small>Inventory Management System</small></div></div>
+  <form class="card loginbox" id="loginForm" novalidate>
+    <h1>Welcome back!</h1>
+    <p class="sub">Log in to manage your inventory.</p>
+    <label>Email<input id="email" type="email" autocomplete="username" placeholder="you@example.com" required></label>
+    <label>Password
+      <span class="pw"><input id="password" type="password" autocomplete="current-password" required><button type="button" id="togglePw" aria-label="Show password">Show</button></span>
+    </label>
+    <p id="loginError" class="err" role="alert"></p>
+    <button class="btn wide">Log in</button>
+    <p class="hint">Demo account: ruzteedog@gmail.com / admin123</p>
+  </form>
+</section>
+<aside class="sidebar">
+  <div class="brand">
+    <div class="logo">📋</div>
+    <div><strong>Inventoria<br>Managementera</strong><small>Inventory Management System</small></div>
+  </div>
+  <nav id="nav">
+    <a href="#dashboard" data-view="dashboard"><span>▦</span>Dashboard</a>
+    <a href="#stock" data-view="stock"><span>▣</span>Stock</a>
+    <a href="#report" data-view="report"><span>▤</span>Report</a>
+    <a href="#attributes" data-view="attributes"><span>▣</span>Product attributes</a>
+  </nav>
+  <div class="user">
+    <div class="avatar">O</div>
+    <div><b>Rusty Longadog</b><small>ruzteedog@gmail.com</small></div>
+    <button title="Log out" aria-label="Log out" id="logout">⇤</button>
+  </div>
+</aside>
+<div class="main">
+  <header class="topbar"><button class="bell" aria-label="Notifications"></button></header>
+  <main id="app"></main>
+</div>
+
+<dialog id="modal">
+  <form method="dialog" id="productForm">
+    <h2 id="modalTitle">Add product</h2>
+    <label>SKU<input name="sku" required></label>
+    <label>Product name<input name="name" required></label>
+    <label>Description<input name="desc"></label>
+    <label>Category<select name="category"></select></label>
+    <label>Manufacturer<select name="manufacturer"></select></label>
+    <div class="row">
+      <label>Cost (₱)<input name="cost" type="number" min="0" required></label>
+      <label>Price (₱)<input name="price" type="number" min="0" required></label>
+      <label>Quantity<input name="qty" type="number" min="0" required></label>
+    </div>
+    <label>Location<select name="location"></select></label>
+    <div class="actions">
+      <button type="button" class="btn ghost" id="cancelBtn">Cancel</button>
+      <button class="btn" value="save">Save product</button>
+    </div>
+  </form>
+</dialog>
+<script src="script.js"></script>
+</body>
+    </html>
